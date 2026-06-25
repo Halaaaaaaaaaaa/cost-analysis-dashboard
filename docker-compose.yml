@@ -1,0 +1,19 @@
+# 개발용 PostgreSQL (로컬 테스트)
+# 실행: docker compose up -d
+# 종료: docker compose down   (데이터 삭제: docker compose down -v)
+services:
+  db:
+    image: postgres:16
+    container_name: dashboard-db
+    environment:
+      POSTGRES_USER: dash
+      POSTGRES_PASSWORD: dashpw
+      POSTGRES_DB: dashboard
+    ports:
+      - "5432:5432"
+    volumes:
+      - dashboard_pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+volumes:
+  dashboard_pgdata:

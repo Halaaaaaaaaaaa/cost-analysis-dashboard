@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>로그인 · 임가공 비용 분석 대시보드</title>
+<style>
+  body{margin:0;font-family:'Pretendard','Malgun Gothic',sans-serif;background:#F8FAFC;color:#0F172A;
+    display:flex;min-height:100vh;align-items:center;justify-content:center}
+  .box{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:40px;width:360px;text-align:center;
+    box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  .eyebrow{font-size:12px;letter-spacing:.15em;font-weight:700;color:#2563EB;text-transform:uppercase}
+  h1{font-size:20px;margin:8px 0 6px}
+  p{font-size:13px;color:#64748B;margin:0 0 24px}
+  a.btn,button.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:12px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;color:#0F172A;
+    font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;margin-top:10px}
+  a.btn:hover,button.btn:hover{background:#F1F5F9}
+  .dev{margin-top:18px;font-size:11px;color:#94A3B8}
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="eyebrow">Subcontracting Cost Dashboard</div>
+    <h1>임가공 비용 분석 대시보드</h1>
+    <p>회사 Google 계정으로 로그인하세요.</p>
+    <a class="btn" href="/auth/google">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.7 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6.1C12.3 13.4 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9.1h12.4c-.5 2.9-2.1 5.4-4.6 7l7.1 5.5c4.2-3.8 6.6-9.5 6.6-16.5z"/><path fill="#FBBC05" d="M10.4 28.6c-.5-1.4-.7-2.9-.7-4.6s.3-3.2.7-4.6l-7.8-6.1C1 16.5 0 20.1 0 24s1 7.5 2.6 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.3-5.5l-7.1-5.5c-2 1.3-4.6 2.1-8.2 2.1-6.4 0-11.7-3.9-13.6-9.4l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      Google로 로그인
+    </a>
+    <form method="POST" action="/auth/dev-login" id="devForm" style="display:none">
+      <button class="btn" type="submit">개발용 로그인 (DEV)</button>
+    </form>
+    <div class="dev" id="devNote"></div>
+  </div>
+<script>
+  // 개발 모드 안내 (서버가 DEV_FAKE_AUTH면 dev-login이 동작)
+  fetch('/healthz').then(()=>{}).catch(()=>{});
+  // dev 폼은 항상 표시하되 동작은 서버 설정에 따름
+  document.getElementById('devForm').style.display='block';
+  document.getElementById('devNote').textContent='※ 개발용 로그인은 DEV_FAKE_AUTH=true 일 때만 동작합니다.';
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Node
+node_modules/
+api/node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 환경 변수 / 시크릿
+.env
+*.local
+
+# 업로드 임시/원본
+data/uploads/
+data/
+
+# 생성 샘플
+importer/*.xlsx
+비용처리_샘플_*.xlsx
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
