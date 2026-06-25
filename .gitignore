@@ -12,6 +12,10 @@ venv/
 # 환경 변수 / 시크릿
 .env
 *.local
+# 쿠키/세션 등 로컬 시크릿 흔적
+api/c.txt
+cookies.txt
+*.cookie
 
 # 업로드 임시/원본
 data/uploads/
